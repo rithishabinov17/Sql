@@ -1,0 +1,86 @@
+#database connect(puthon to my sql workbench)
+'''import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="12345",
+    database="workfency"
+)
+
+cursor = conn.cursor()
+
+sql = "INSERT INTO users (name, email, password) VALUES (%s, %s, %s)"
+val = ("Ravi", "ravi@gmail.com", "12345")
+
+cursor.execute(sql, val)
+
+conn.commit()
+
+print("✅ Data inserted successfully!")'''
+
+#database table created
+'''import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="12345",
+    database="workfency"
+)
+
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    password VARCHAR(100)
+)
+""")
+
+print("✅ Table created successfully")
+
+conn.close()'''
+
+#insert data
+'''import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="12345",
+    database="workfency"
+)
+
+cursor = conn.cursor()
+
+sql = "INSERT INTO users (name, email, password) VALUES (%s, %s, %s)"
+data = ("Abi", "abi@gmail.com", "12345")
+
+cursor.execute(sql, data)
+conn.commit()
+
+print("✅ Data inserted successfully")
+
+conn.close()'''
+
+import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="12345",
+    database="workfency"
+)
+
+cursor = conn.cursor()
+
+cursor.execute("SELECT * FROM users")
+rows = cursor.fetchall()
+
+for row in rows:
+    print(row)
+
+conn.close()
